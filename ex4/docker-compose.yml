@@ -1,0 +1,26 @@
+services:
+  # Service 1: Ứng dụng Backend E-commerce API
+  ecommerce-api:
+    image: e-commerce-api:latest
+    container_name: ecommerce-api
+    networks:
+      - monitor-network
+    # Không mở cổng ra ngoài — chỉ giao tiếp trong mạng nội bộ
+
+  # Service 2: Prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"  # Chỉ mở cổng Prometheus ra ngoài để xem dashboard
+    volumes:
+      # Gắn file cấu hình từ máy chủ vào container
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - monitor-network
+    restart: always
+
+# Tạo mạng nội bộ — các container giao tiếp với nhau mà không cần mở cổng ra Internet
+networks:
+  monitor-network:
+    driver: bridge

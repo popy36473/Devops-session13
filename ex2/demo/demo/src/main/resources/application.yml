@@ -1,0 +1,31 @@
+spring:
+    application:
+        name: demo
+    datasource:
+        driver-class-name: org.postgresql.Driver
+        password: 110905
+        url: jdbc:postgresql://localhost:5432/db_jb_ioc_260310_ss04
+        username: postgres
+    jpa:
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                dialect: org.hibernate.dialect.PostgreSQLDialect
+                format_sql: true
+        show-sql: true
+# Bật chỉ các endpoint cần thiết, tắt hết các endpoint nguy hiểm
+management:
+    endpoints:
+        web:
+            exposure:
+                include:
+                    - prometheus
+                    - health
+                    - info
+            base-path: /actuator
+    endpoint:
+        shutdown:
+            enabled: false  # Tắt endpoint tắt ứng dụng
+        env:
+            enabled: false  # Tắt endpoint xem biến môi trường (chứa mật khẩu, DB...)
